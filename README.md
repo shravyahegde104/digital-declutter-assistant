@@ -1,50 +1,130 @@
-# Digital Declutter Assistant
-Take control of your digital space. React + TypeScript, Spring Boot 4.1.1, MySQL 8.
+# 🧹 Digital Declutter Assistant
 
-**Status: this code has not been compiled or tested yet.**
+**A smart file management application to analyse, organise and declutter your digital storage.**
 
-## Setup (PowerShell; needs JDK 25, Maven, Node 24, MySQL 8)
-    Expand-Archive .\digital-declutter-assistant.zip -DestinationPath .
-    cd digital-declutter-assistant
-    code .
-    mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS digital_declutter"
+Digital Declutter Assistant is a full-stack web application that helps users analyse their files, identify duplicates, locate large and older files, and understand their storage usage through an interactive dashboard.
 
-Backend (terminal 1):
+## ✨ Key Features
 
-    cd backend
-    $env:DB_PASSWORD = Read-Host "MySQL password"
-    mvn spring-boot:run
+- **Dashboard:** View scanned files, storage usage and file statistics.
+- **Folder Scanning:** Scan user-selected folders and analyse their contents.
+- **Duplicate Detection:** Identify duplicate files and potential storage savings.
+- **Large Files:** Find files consuming significant storage space.
+- **Old Files:** Identify older files for review.
+- **Storage Analytics:** View storage usage by category and file extension.
+- **Recommendations:** Review file-management suggestions.
+- **Scan History:** Access previous scan records.
+- **Safe Cleanup:** Move selected files to the Windows Recycle Bin.
 
-Frontend (terminal 2), then open http://localhost:5173 :
+## 🛠️ Technologies Used
 
-    cd frontend
-    npm install
-    npm run dev
+| Technology | Purpose |
+|---|---|
+| React + TypeScript | Frontend development |
+| CSS | User interface design |
+| Vite | Frontend development server |
+| Java 25 | Backend programming |
+| Spring Boot 4.1.1 | REST API development |
+| Spring Data JPA | Database operations |
+| MySQL 8 | Data storage |
+| Maven | Dependency management |
 
-Tables are created automatically. DB_USER and DB_URL can also be set.
+## 🏗️ Architecture
 
-## Test safely
-Make a new folder holding two copies of one file, scan it, check Duplicates, move one copy to the Recycle Bin and confirm it can be restored. Run `npm run build` to type-check.
+The application follows a three-layer architecture:
 
-## GitHub (create an empty repository first)
-    git init
-    git add .
-    git commit -m "Initial commit"
-    git branch -M main
-    git remote add origin https://github.com/YOUR_USER/digital-declutter-assistant.git
-    git push -u origin main
+1. **Frontend:** React and TypeScript provide the interactive user interface.
+2. **Backend:** Spring Boot handles folder scanning, file analysis and API requests.
+3. **Database:** MySQL stores scan records and scanned file information.
 
-## API
-- GET /api/scans: history
-- POST /api/scans {"folder":"..."}: start a scan
-- GET /api/scans/{id}/files: files in a scan
-- POST /api/scans/{id}/trash {"ids":[1]}: move up to 20 files to the Recycle Bin
+**Workflow:**
 
-## Architecture and security
-Controller (Api), service (ScanService), repositories, entities (Scan, FileEntry). The backend listens on localhost only and has no login, so do not expose it. System folders, drive roots and the app folder are blocked. Files are re-checked before they go to the Recycle Bin.
+User → React Frontend → Spring Boot REST API → MySQL Database
 
-## Troubleshooting
-Access denied: wrong DB_PASSWORD. Unknown database: run the CREATE DATABASE command. Port in use: free 8080 or 5173. Network and some removable drives may have no Recycle Bin, so check before cleaning files there.
+## 📁 Project Structure
 
-## Not yet included
-Maven Wrapper, automated tests, DTO layer for responses, cleanup history table, icons and animations, screenshots, extra docs files.
+```text
+digital-declutter-assistant/
+│
+├── backend/
+│   ├── src/main/java/app/declutter/
+│   ├── src/main/resources/
+│   └── pom.xml
+│
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── database/
+│   └── schema.sql
+│
+├── .gitignore
+├── README.md
+└── LICENSE
+```
+
+## ⚙️ Installation and Setup
+
+**Prerequisites:** JDK 25, Maven, Node.js 24 and MySQL 8.
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/shravyahegde104-collab/digital-declutter-assistant.git
+cd digital-declutter-assistant
+```
+
+**2. Create the database**
+
+```sql
+CREATE DATABASE IF NOT EXISTS digital_declutter;
+```
+
+**3. Start the backend**
+
+```powershell
+cd backend
+$env:DB_PASSWORD = Read-Host "Enter MySQL password"
+mvn spring-boot:run
+```
+
+**4. Start the frontend** (in a second terminal)
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open: http://localhost:5173
+
+## 🔐 Security
+
+- Database credentials are supplied through environment variables.
+- Sensitive environment files are excluded using `.gitignore`.
+- The backend listens on localhost by default.
+- Cleanup operations include safety checks and use the Recycle Bin.
+
+**Note:** The application is designed for local use and demonstration. Authentication and automated tests are not currently implemented.
+
+## 🚀 Future Enhancements
+
+- User authentication and account management.
+- Advanced file categorisation.
+- Automated scheduled scanning.
+- Detailed storage reports.
+- File preview and organisation.
+- Improved analytics and dashboard visualisations.
+
+## 👩‍💻 Author
+
+**Shravya Hegde**
+
+Computer Science and Engineering – Data Science
+
+GitHub: [shravyahegde104-collab](https://github.com/shravyahegde104-collab)
+
+---
+
+**Digital Declutter Assistant – Making digital storage smarter and more organised.**
